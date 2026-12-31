@@ -41,18 +41,6 @@ internal static class ConversionHelpers {
 		return PlaneDepositTable[row] << bit;
 	}
 
-	//internal static byte ReverseBits(byte b) {
-	//	if (ArmBase.Arm64.IsSupported) {
-	//		return (byte) (ArmBase.Arm64.ReverseElementBits(b) >> 56);
-	//
-	//	} else {
-	//		b = (byte) (((b >> 1) & 0x55) | ((b << 1) & 0xAA));
-	//		b = (byte) (((b >> 2) & 0x33) | ((b << 2) & 0xCC));
-	//		b = (byte) ((b >> 4) | (b << 4));
-	//		return b;
-	//	}
-	//}
-
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static (int shift, ulong mask0, ulong mask1, ulong mask2) GetBmi2EmulationMasks(int bits) {
 		if (bits is 2) {
@@ -292,6 +280,10 @@ internal static class ConversionHelpers {
 		ref readonly byte indxRef = ref MemoryMarshal.GetReference(indexedData);
 		ref byte convRef = ref MemoryMarshal.GetReference(crunchedData);
 
+		//
+		// handle bulk of data
+		//
+
 		while (remaining >= ChunkSize) {
 			PackBits(in indxRef, ref convRef, bitsPerPixel);
 
@@ -301,7 +293,10 @@ internal static class ConversionHelpers {
 			remaining -= ChunkSize;
 		}
 
+		//
 		// clean up remainder
+		//
+
 		if (remaining > 0) {
 			Span<byte> tmpIndx = stackalloc byte[ChunkSize];
 			Span<byte> tmpConv = stackalloc byte[bitsPerPixel];
@@ -344,6 +339,10 @@ internal static class ConversionHelpers {
 		ref byte indxRef = ref MemoryMarshal.GetReference(indexedData);
 		ref readonly byte convRef = ref MemoryMarshal.GetReference(crunchedData);
 
+		//
+		// handle bulk of data
+		//
+
 		// TODO can the JIT tell that both of these are always in bounds?
 		while (remaining >= bitsPerPixel) {
 			SpreadBits(in convRef, ref indxRef, bitsPerPixel);
@@ -354,7 +353,10 @@ internal static class ConversionHelpers {
 			remaining -= bitsPerPixel;
 		}
 
+		//
 		// clean up remainder
+		//
+
 		if (remaining > 0) {
 			Span<byte> tmpIndx = stackalloc byte[ChunkSize];
 			Span<byte> tmpConv = stackalloc byte[bitsPerPixel];

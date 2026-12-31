@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+
+# cs files
+*.cs      text eol=crlf
+*.sln     text eol=crlf
+*.slnx    text eol=crlf
+*.resx    text eol=crlf
+*.csproj  text eol=crlf

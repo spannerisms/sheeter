@@ -88,7 +88,7 @@ public readonly ref struct TiledIndexedBitmapViewport {
 		_reference = ref image._reference;
 	}
 
-	/// <inheritdoc cref="TiledBitmapViewport.this"/>
+	/// <inheritdoc cref="TiledBitmapViewport.this[int,int]"/>
 	public IndexedTileViewport this[int x, int y] {
 		get {
 			if ((uint) x >= Width || (uint) y >= Height) {
@@ -96,6 +96,23 @@ public readonly ref struct TiledIndexedBitmapViewport {
 			}
 			return UnsafeGetTile(x, y);
 		}
+	}
+
+	/// <inheritdoc cref="TiledBitmapViewport.this[int]"/>
+	public IndexedTileViewport this[int index] => GetTile(index);
+
+	/// <inheritdoc cref="this[int]"/>
+	public IndexedTileViewport this[Index index] => GetTile(index.GetOffset(TileCount));
+
+	[StackTraceHidden]
+	private IndexedTileViewport GetTile(int index) {
+		(int y, int x) = Math.DivRem(index, Width);
+
+		if ((uint) index >= TileCount) {
+			ErrorHelpers.ThrowOutOfRangeArgument(ErrorHelpers.TileOutOfRange);
+		}
+
+		return new(ref _reference, x * TileDimension, y * TileDimension, _bytesPerRow);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]

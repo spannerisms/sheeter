@@ -124,6 +124,26 @@ public readonly ref struct TiledBitmapViewport {
 		}
 	}
 
+	/// <summary>
+	/// Returns a viewport for the tile at the given index.
+	/// </summary>
+	/// <exception cref="ArgumentOutOfRangeException">If the selected tile is outside of the viewport.</exception>
+	public TileViewport this[int index] => GetTile(index);
+
+	/// <inheritdoc cref="this[int]"/>
+	public TileViewport this[Index index] => GetTile(index.GetOffset(TileCount));
+
+	[StackTraceHidden]
+	private TileViewport GetTile(int index) {
+		(int y, int x) = Math.DivRem(index, Width);
+
+		if ((uint) index >= TileCount) {
+			ErrorHelpers.ThrowOutOfRangeArgument(ErrorHelpers.TileOutOfRange);
+		}
+
+		return new(ref _reference, x * TileDimension, y * TileDimension, _pixelsPerRow);
+	}
+
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private TileViewport UnsafeGetTile(int x, int y) {
 		return new(ref _reference, x * TileDimension, y * TileDimension, _pixelsPerRow);

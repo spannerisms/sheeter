@@ -83,11 +83,6 @@ public readonly ref struct IndexedTileViewport {
 		return MemoryMarshal.CreateSpan(ref UnsafeGetColor(0, row), 8);
 	}
 
-	private readonly ReadOnlySpan<byte> UnsafeGetRow(int row) {
-		return MemoryMarshal.CreateSpan(ref UnsafeGetColor(0, row), 8);
-	}
-
-
 	/// <inheritdoc cref="IndexedTile.IsEmpty"/>
 	public readonly bool IsEmpty() {
 		ref ulong read = ref Unsafe.As<byte, ulong>(ref Unsafe.AsRef(in _reference));

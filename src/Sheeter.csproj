@@ -11,7 +11,7 @@
     <PackageId>Spannerisms.$(AssemblyName)</PackageId>
     <Authors>Spannerisms</Authors>
     <Company>kan</Company>
-    <RepositoryUrl>https://github.com/spannerisms/Sheeter</RepositoryUrl>
+    <RepositoryUrl>https://github.com/spannerisms/sheeter</RepositoryUrl>
     <Title>Sheeter</Title>
     <Description>Sheeter is a high-performance, .NET API for converting retro game graphics formats to and from indexed pixel data.</Description>
     <Copyright>© kan 2026</Copyright>
@@ -21,7 +21,7 @@
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
     <PackageTags>nintendo; snes; nes</PackageTags>
-    <Version>1.2.2</Version>
+    <Version>1.3.0</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
